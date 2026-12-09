@@ -1,0 +1,492 @@
+/* =========================================================
+   TEMAS DE COLOR — el cliente elige entre 4 con el botón "COLOR".
+   El tema activo está en <html data-tema="dorado|esmeralda|atardecer|orquidea">.
+   Se carga después de styles.css. Para cambiar el tema con que abre la página:
+   js/data.js → TIENDA.tema
+   ========================================================= */
+/* =========================================================
+   MAQUETAS DE COLOR — partes nuevas, comunes a las 3 maquetas.
+   Cada tema (tema-*.css) solo define los colores en :root.
+   ========================================================= */
+:root {
+  /* Valores por defecto (los cambia cada tema) */
+  --m-fondo: #FFFFFF;        /* fondo de la página */
+  --m-texto: #0A0A0A;        /* texto principal */
+  --m-suave: #8A8A8A;        /* texto secundario y líneas */
+  --m-acento: #E10600;       /* color llamativo: botones, etiquetas, franja */
+  --m-sobre-acento: #FFFFFF; /* texto encima del acento */
+  --m-panel: #F3F3F3;        /* fondo detrás de cada modelo */
+  --m-panel-hover: #FFE3E1;  /* fondo al pasar el cursor */
+  --m-oscuro: #0A0A0A;       /* bloques oscuros (pie, banner) */
+  --m-sobre-oscuro: #FFFFFF;
+  --titulo: 'Anton', 'Arial Narrow', Impact, sans-serif;
+
+  /* Se conectan con los colores de la página original */
+  --blanco: var(--m-fondo);
+  --negro: var(--m-texto);
+  --gris: var(--m-suave);
+}
+
+body { background: var(--m-fondo); color: var(--m-texto); }
+.cabecera, .buscador, .carrito, .nav-links { background: var(--m-fondo); }
+.logo, .cabecera { color: var(--m-texto); }
+
+/* ---------- Botones ---------- */
+.boton-negro, .boton-acento {
+  background: var(--m-acento); border-color: var(--m-acento); color: var(--m-sobre-acento);
+}
+.boton-negro:hover, .boton-acento:hover { background: transparent; color: var(--m-acento); }
+.boton-borde { background: transparent; border-color: var(--m-texto); color: var(--m-texto); }
+.boton-borde:hover { background: var(--m-texto); color: var(--m-fondo); }
+.talla[aria-checked="true"] { background: var(--m-acento); border-color: var(--m-acento); color: var(--m-sobre-acento); }
+.visor-modelo[aria-checked="true"] { background: var(--m-acento); border-color: var(--m-acento); color: var(--m-sobre-acento); }
+.filtro.activo { color: var(--m-acento); text-decoration-color: var(--m-acento); text-decoration-thickness: 2px; }
+[data-accion="carrito"] { color: var(--m-acento); font-weight: 700; }
+
+/* ---------- Portada con el modelo girando ---------- */
+.hero.hero-m {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px;
+  height: auto; min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--alto-cabecera) + 32px) var(--margen) 48px;
+  background: var(--m-hero, var(--m-fondo)); color: var(--m-texto-hero, var(--m-texto));
+  overflow: hidden; place-items: initial;
+}
+.hero-m .hero-texto { max-width: 620px; justify-self: end; }
+.hero-m .hero-antetitulo { color: var(--m-acento); margin-bottom: 18px; }
+.hero-m .hero-titulo {
+  font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(56px, 9vw, 150px); line-height: .88; letter-spacing: .005em;
+}
+.hero-m .hero-titulo em { font-style: normal; color: var(--m-acento); }
+.hero-m .hero-bajada { font-size: 16px; line-height: 1.5; max-width: 40ch; margin: 22px 0 30px; opacity: .85; }
+.hero-m .hero-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-m .hero-botones .boton { width: auto; min-width: 200px; }
+.hero-m .boton-borde { border-color: currentColor; color: inherit; }
+.hero-giro { position: relative; height: min(78vh, 760px); }
+.hero-giro::before {           /* círculo de color detrás del modelo */
+  content: ''; position: absolute; left: 50%; top: 52%; width: min(70%, 460px); aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--m-circulo, var(--m-acento)); opacity: var(--m-circulo-opacidad, .9);
+}
+.hero-giro .visor-canvas { cursor: grab; }
+.hero-giro-etiqueta { position: absolute; right: 8%; top: 8%; z-index: 2; background: var(--m-texto-hero, var(--m-texto)); color: var(--m-hero, var(--m-fondo)); padding: 6px 10px; }
+
+/* ---------- Franja de texto en movimiento ---------- */
+.franja { background: var(--m-acento); color: var(--m-sobre-acento); overflow: hidden; white-space: nowrap; }
+.franja-pista { display: inline-flex; animation: franja 28s linear infinite; }
+.franja-pista span {
+  font-family: var(--titulo); font-size: 26px; letter-spacing: .04em; text-transform: uppercase;
+  padding: 14px 0;
+}
+@keyframes franja { to { transform: translateX(-50%); } }
+
+/* ---------- Bloques de categorías ---------- */
+.bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 72px var(--margen) 0; }
+.bloque {
+  position: relative; display: block; min-height: 460px; overflow: hidden;
+  background: var(--m-bloque-1, var(--m-oscuro)); color: var(--m-sobre-bloque-1, var(--m-sobre-oscuro));
+  padding: 36px;
+}
+.bloque + .bloque { background: var(--m-bloque-2, var(--m-acento)); color: var(--m-sobre-bloque-2, var(--m-sobre-acento)); }
+.bloque img {
+  position: absolute; right: 4%; bottom: 0; height: 92%; width: auto; max-width: 60%; object-fit: contain;
+  transition: transform .5s var(--ease);
+}
+.bloque:hover img { transform: scale(1.04) translateY(-6px); }
+.bloque-titulo {
+  position: relative; display: block; max-width: 7ch;
+  font-family: var(--titulo); font-size: clamp(44px, 5.5vw, 84px); line-height: .9; text-transform: uppercase;
+}
+.bloque-ver { position: relative; display: inline-block; margin-top: 18px; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+
+/* ---------- Catálogo ---------- */
+.catalogo { padding-top: 88px; }
+#titulo-catalogo { font-family: var(--titulo); font-size: 30px; font-weight: 400; letter-spacing: .02em; }
+.tarjeta-media { background: var(--m-panel); transition: background-color .4s ease; }
+.tarjeta-media img { padding: 6% 0 0; }
+@media (hover: hover) { .tarjeta:hover .tarjeta-media { background: var(--m-panel-hover); } }
+.tarjeta-etiqueta { top: 10px; left: 10px; background: var(--m-acento); color: var(--m-sobre-acento); padding: 4px 8px; z-index: 1; }
+.tarjeta-giro {
+  display: block; position: absolute; top: 10px; right: 10px; z-index: 1;
+  background: var(--m-texto); color: var(--m-fondo); padding: 4px 8px;
+}
+.tarjeta-nombre { font-weight: 700; }
+.tarjeta-precio { color: var(--m-acento); font-weight: 700; }
+.modelo-tarjeta .tarjeta-media { background: var(--m-panel); }
+
+/* ---------- Aviso "Arma el juego de tu equipo" ---------- */
+.equipo {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center;
+  margin: 0 var(--margen) 120px; padding: 56px;
+  background: var(--m-oscuro); color: var(--m-sobre-oscuro);
+}
+.equipo h2 { font-family: var(--titulo); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: .92; text-transform: uppercase; }
+.equipo h2 em { font-style: normal; color: var(--m-acento); }
+.equipo ul { display: grid; gap: 10px; margin: 20px 0 0; }
+.equipo li::before { content: '✓ '; color: var(--m-acento); font-weight: 700; }
+.equipo .boton { width: auto; }
+.equipo-lado { display: grid; gap: 12px; justify-items: start; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--m-oscuro); color: var(--m-sobre-oscuro); }
+.pie .pie-marca { color: var(--m-acento); }
+.news-campo { border-bottom-color: var(--m-sobre-oscuro); }
+
+/* ---------- Celular y tableta ---------- */
+@media (max-width: 960px) {
+  .hero.hero-m { grid-template-columns: 1fr; text-align: left; }
+  .hero-m .hero-texto { justify-self: start; }
+  .hero-giro { height: 64vh; order: -1; }
+  .bloques { grid-template-columns: 1fr; }
+  .bloque { min-height: 360px; }
+  .equipo { grid-template-columns: 1fr; padding: 36px 24px; }
+}
+@media (max-width: 720px) {
+
+}
+@media (prefers-reduced-motion: reduce) { .franja-pista { animation: none; } }
+
+/* =========================================================
+   EFECTOS DE BRILLO Y DEGRADADO (maquetas 4 a 7)
+   Se carga después de maqueta.css y antes del tema de colores.
+   Cada tema define:
+     --m-fondo, --m-panel, --m-acento, --m-detalle, --m-texto (tu paleta)
+     --m-brillo, --m-brillo-2  (versiones intensas, solo para resplandores y degradados)
+   ========================================================= */
+:root {
+  --m-detalle: #E9DDBF;
+  --m-brillo: #FFC24D;
+  --m-brillo-2: #FF8A3D;
+  --m-sobre-acento: var(--m-fondo);
+  --m-hero: var(--m-fondo);
+  --m-circulo-opacidad: 1;
+  --radio: 18px;
+  --brillo-suave: color-mix(in srgb, var(--m-brillo) 45%, transparent);
+  --brillo-fuerte: color-mix(in srgb, var(--m-brillo) 75%, transparent);
+  --linea: color-mix(in srgb, var(--m-detalle) 14%, transparent);
+  --degradado: linear-gradient(120deg, var(--m-acento), var(--m-brillo) 55%, var(--m-detalle));
+}
+
+/* ---------- Fondo general con resplandor ---------- */
+body {
+  background:
+    radial-gradient(1100px 520px at 50% -8%, color-mix(in srgb, var(--m-brillo) 16%, transparent), transparent 70%),
+    var(--m-fondo);
+}
+
+/* ---------- Cabecera de vidrio ---------- */
+.cabecera {
+  background: color-mix(in srgb, var(--m-fondo) 72%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--linea);
+}
+.logo .logo-texto { text-shadow: 0 0 18px var(--brillo-suave); }
+[data-accion="carrito"] { color: var(--m-detalle); text-shadow: 0 0 12px var(--brillo-fuerte); }
+
+/* ---------- Botones con brillo ---------- */
+.boton { border-radius: 999px; }
+.boton-negro, .boton-acento {
+  background: var(--degradado); border: 0; color: var(--m-sobre-acento); font-weight: 700;
+  box-shadow: 0 0 22px var(--brillo-suave), 0 10px 30px color-mix(in srgb, var(--m-brillo) 30%, transparent);
+  transition: box-shadow .3s ease, transform .3s ease, filter .3s ease;
+}
+.boton-negro:hover, .boton-acento:hover {
+  background: var(--degradado); color: var(--m-sobre-acento);
+  filter: brightness(1.08); transform: translateY(-2px);
+  box-shadow: 0 0 34px var(--brillo-fuerte), 0 14px 40px color-mix(in srgb, var(--m-brillo) 40%, transparent);
+}
+.boton-borde {
+  background: color-mix(in srgb, var(--m-texto) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--m-detalle) 35%, transparent); color: var(--m-texto);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.boton-borde:hover { background: color-mix(in srgb, var(--m-texto) 12%, transparent); color: var(--m-texto); box-shadow: 0 0 22px var(--brillo-suave); }
+.talla { border-radius: 10px; }
+.talla[aria-checked="true"], .visor-modelo[aria-checked="true"] { background: var(--degradado); border-color: transparent; color: var(--m-sobre-acento); box-shadow: 0 0 18px var(--brillo-suave); }
+.visor-modelo { border-radius: 999px; }
+.filtro.activo { color: var(--m-detalle); text-decoration-color: var(--m-brillo); text-shadow: 0 0 14px var(--brillo-fuerte); }
+
+/* ---------- Portada: cuadrícula, estrellas y resplandor ---------- */
+.hero.hero-m {
+  position: relative; isolation: isolate;
+  background:
+    radial-gradient(circle at 74% 52%, color-mix(in srgb, var(--m-brillo) 38%, transparent), transparent 42%),
+    radial-gradient(ellipse 80% 60% at 50% 115%, color-mix(in srgb, var(--m-brillo-2) 30%, transparent), transparent 70%),
+    var(--m-fondo);
+}
+.hero.hero-m::before {           /* cuadrícula que se desvanece */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--linea) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--linea) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 60% 50%, #000 25%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 65% at 60% 50%, #000 25%, transparent 75%);
+}
+.hero.hero-m::after {            /* estrellas */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .75;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 18%, var(--m-detalle), transparent),
+    radial-gradient(1.2px 1.2px at 15% 72%, var(--m-texto), transparent),
+    radial-gradient(1.8px 1.8px at 24% 38%, var(--m-detalle), transparent),
+    radial-gradient(1.2px 1.2px at 33% 88%, var(--m-texto), transparent),
+    radial-gradient(1.4px 1.4px at 41% 12%, var(--m-texto), transparent),
+    radial-gradient(1.8px 1.8px at 47% 62%, var(--m-detalle), transparent),
+    radial-gradient(1.2px 1.2px at 55% 30%, var(--m-texto), transparent),
+    radial-gradient(1.6px 1.6px at 62% 84%, var(--m-detalle), transparent),
+    radial-gradient(1.2px 1.2px at 68% 16%, var(--m-texto), transparent),
+    radial-gradient(1.8px 1.8px at 77% 44%, var(--m-detalle), transparent),
+    radial-gradient(1.4px 1.4px at 84% 78%, var(--m-texto), transparent),
+    radial-gradient(1.6px 1.6px at 91% 24%, var(--m-detalle), transparent),
+    radial-gradient(1.2px 1.2px at 96% 58%, var(--m-texto), transparent),
+    radial-gradient(1.4px 1.4px at 4% 46%, var(--m-texto), transparent);
+  animation: titilar 4s ease-in-out infinite alternate;
+}
+@keyframes titilar { from { opacity: .35; } to { opacity: .85; } }
+.hero-m .hero-texto, .hero-m .hero-giro { position: relative; z-index: 1; }
+.hero-m .hero-antetitulo {
+  display: inline-block; padding: 9px 18px; border-radius: 999px; color: var(--m-detalle);
+  background: color-mix(in srgb, var(--m-panel) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--m-detalle) 30%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--m-brillo) 22%, transparent), inset 0 0 12px color-mix(in srgb, var(--m-brillo) 12%, transparent);
+}
+.hero-m .hero-titulo { text-shadow: 0 0 40px color-mix(in srgb, var(--m-brillo) 25%, transparent); }
+.hero-m .hero-titulo em {
+  background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 0 22px var(--brillo-suave));
+}
+/* Aro luminoso detrás del modelo */
+.hero-giro::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--m-brillo) 70%, transparent) 0%,
+              color-mix(in srgb, var(--m-acento) 35%, transparent) 42%, transparent 70%);
+  filter: blur(6px);
+}
+.hero-giro::after {
+  content: ''; position: absolute; left: 50%; top: 52%; width: min(62%, 400px); aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%); pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--m-detalle) 55%, transparent);
+  box-shadow: 0 0 40px var(--brillo-suave), inset 0 0 40px var(--brillo-suave);
+}
+.hero-giro-etiqueta {
+  border-radius: 999px; background: color-mix(in srgb, var(--m-panel) 80%, transparent); color: var(--m-detalle);
+  border: 1px solid color-mix(in srgb, var(--m-detalle) 30%, transparent); box-shadow: 0 0 18px var(--brillo-suave);
+}
+
+/* ---------- Franja con degradado ---------- */
+.franja { background: var(--degradado); color: var(--m-fondo); box-shadow: 0 0 40px var(--brillo-suave); }
+
+/* ---------- Bloques de categorías ---------- */
+.bloque { border-radius: 24px; border: 1px solid var(--linea); transition: box-shadow .4s ease, transform .4s ease; }
+.bloque:first-child {
+  background: radial-gradient(circle at 72% 62%, color-mix(in srgb, var(--m-brillo) 42%, transparent), transparent 58%), var(--m-panel);
+  color: var(--m-texto);
+}
+.bloque + .bloque { background: var(--degradado); color: var(--m-fondo); }
+.bloque:hover { transform: translateY(-4px); box-shadow: 0 0 50px var(--brillo-suave); }
+
+/* ---------- Tarjetas con resplandor ---------- */
+#titulo-catalogo { text-shadow: 0 0 24px var(--brillo-suave); }
+.tarjeta-media {
+  border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--m-brillo) 20%, transparent), transparent 66%), var(--m-panel);
+  transition: box-shadow .4s ease, transform .4s ease, border-color .4s ease;
+}
+@media (hover: hover) {
+  .tarjeta:hover .tarjeta-media {
+    background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--m-brillo) 34%, transparent), transparent 70%), var(--m-panel);
+    border-color: color-mix(in srgb, var(--m-brillo) 60%, transparent);
+    box-shadow: 0 0 36px var(--brillo-suave); transform: translateY(-4px);
+  }
+}
+.tarjeta-etiqueta { border-radius: 999px; background: var(--degradado); color: var(--m-fondo); box-shadow: 0 0 14px var(--brillo-suave); }
+.tarjeta-giro { border-radius: 999px; background: color-mix(in srgb, var(--m-fondo) 70%, transparent); color: var(--m-detalle); border: 1px solid color-mix(in srgb, var(--m-detalle) 35%, transparent); }
+.tarjeta-precio { color: var(--m-detalle); text-shadow: 0 0 12px var(--brillo-suave); }
+.modelo-tarjeta .tarjeta-media { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--m-brillo-2) 18%, transparent), transparent 66%), var(--m-panel); }
+
+/* ---------- Aviso de equipos ---------- */
+.equipo {
+  position: relative; overflow: hidden; border-radius: 28px; border: 1px solid color-mix(in srgb, var(--m-brillo) 35%, transparent);
+  background:
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--m-brillo) 30%, transparent), transparent 50%),
+    radial-gradient(circle at 10% 110%, color-mix(in srgb, var(--m-brillo-2) 25%, transparent), transparent 55%),
+    var(--m-panel);
+  color: var(--m-texto); box-shadow: 0 0 60px color-mix(in srgb, var(--m-brillo) 18%, transparent);
+}
+.equipo h2 em { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.equipo li::before { color: var(--m-brillo); }
+
+/* ---------- Pie ---------- */
+.pie {
+  background: radial-gradient(900px 300px at 50% 0%, color-mix(in srgb, var(--m-brillo) 14%, transparent), transparent 70%), var(--m-oscuro);
+  color: var(--m-texto); border-top: 1px solid var(--linea);
+}
+.pie .pie-marca { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pie .pie-marca .logo-texto { color: transparent; }
+
+/* ---------- Carrito y buscador ---------- */
+.carrito, .buscador { background: var(--m-panel); }
+.carrito-item .cantidad button { border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .hero.hero-m::after { animation: none; } }
+
+/* =================== LOS 4 TEMAS =================== */
+/* MAQUETA 4 — Dorado (tu paleta: #0D0D12 #1C1C28 #C9A45C #E9DDBF #F7F3EA)
+   --m-brillo y --m-brillo-2 son versiones intensas, solo para resplandores y degradados. */
+:root[data-tema="dorado"] {
+  --m-fondo: #0D0D12;
+  --m-panel: #1C1C28;
+  --m-acento: #C9A45C;
+  --m-detalle: #E9DDBF;
+  --m-texto: #F7F3EA;
+  --m-suave: #9A9486;
+  --m-oscuro: #08080C;
+  --m-sobre-oscuro: #F7F3EA;
+  --m-sobre-acento: #0D0D12;
+  --m-panel-hover: #1C1C28;
+  --m-hero: #0D0D12;
+  --m-brillo: #FFC24D;
+  --m-brillo-2: #FF8A3D;
+}
+
+/* MAQUETA 5 — Esmeralda (tu paleta: #0A2A24 #14463B #8EB69B #DAF1DE #F2FAF4)
+   --m-brillo y --m-brillo-2 son versiones intensas, solo para resplandores y degradados. */
+:root[data-tema="esmeralda"] {
+  --m-fondo: #0A2A24;
+  --m-panel: #14463B;
+  --m-acento: #8EB69B;
+  --m-detalle: #DAF1DE;
+  --m-texto: #F2FAF4;
+  --m-suave: #8FB3A2;
+  --m-oscuro: #061F1A;
+  --m-sobre-oscuro: #F2FAF4;
+  --m-sobre-acento: #0A2A24;
+  --m-panel-hover: #14463B;
+  --m-hero: #0A2A24;
+  --m-brillo: #2EE59D;
+  --m-brillo-2: #1FC8FF;
+}
+
+/* MAQUETA 6 — Atardecer (tu paleta: #0A1A33 #14305C #D98E5F #F0C8A8 #F3EDE4)
+   --m-brillo y --m-brillo-2 son versiones intensas, solo para resplandores y degradados. */
+:root[data-tema="atardecer"] {
+  --m-fondo: #0A1A33;
+  --m-panel: #14305C;
+  --m-acento: #D98E5F;
+  --m-detalle: #F0C8A8;
+  --m-texto: #F3EDE4;
+  --m-suave: #9AA8C2;
+  --m-oscuro: #071226;
+  --m-sobre-oscuro: #F3EDE4;
+  --m-sobre-acento: #0A1A33;
+  --m-panel-hover: #14305C;
+  --m-hero: #0A1A33;
+  --m-brillo: #FF8A4C;
+  --m-brillo-2: #7B61FF;
+}
+
+/* MAQUETA 7 — Orquídea (tu paleta: #2A1033 #4A2159 #E8A5C0 #F7D3E2 #FBEFF4)
+   --m-brillo y --m-brillo-2 son versiones intensas, solo para resplandores y degradados. */
+:root[data-tema="orquidea"] {
+  --m-fondo: #2A1033;
+  --m-panel: #4A2159;
+  --m-acento: #E8A5C0;
+  --m-detalle: #F7D3E2;
+  --m-texto: #FBEFF4;
+  --m-suave: #C9A3C8;
+  --m-oscuro: #1E0A25;
+  --m-sobre-oscuro: #FBEFF4;
+  --m-sobre-acento: #2A1033;
+  --m-panel-hover: #4A2159;
+  --m-hero: #2A1033;
+  --m-brillo: #FF5FB0;
+  --m-brillo-2: #8B5CF6;
+}
+
+
+/* =========================================================
+   SELECTOR DE COLOR (lo usa el cliente) — botón flotante
+   ========================================================= */
+.selector-tema {
+  position: fixed; right: 16px; bottom: 16px; z-index: 55;
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-radius: 999px;
+  background: color-mix(in srgb, var(--m-panel) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--m-detalle) 30%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--m-brillo) 30%, transparent), 0 8px 24px rgba(0,0,0,.35);
+  color: var(--m-texto);
+}
+.selector-tema .ui { margin-right: 2px; }
+.tema-opcion {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset; transition: transform .2s ease, border-color .2s ease;
+}
+.tema-opcion:hover { transform: scale(1.12); }
+.tema-opcion[aria-pressed="true"] { border-color: var(--m-texto); transform: scale(1.12); }
+.tema-opcion[data-tema="dorado"]    { background: linear-gradient(135deg, #1C1C28 0 45%, #C9A45C 45% 75%, #FFC24D 75%); }
+.tema-opcion[data-tema="esmeralda"] { background: linear-gradient(135deg, #14463B 0 45%, #8EB69B 45% 75%, #2EE59D 75%); }
+.tema-opcion[data-tema="atardecer"] { background: linear-gradient(135deg, #14305C 0 45%, #D98E5F 45% 75%, #FF8A4C 75%); }
+.tema-opcion[data-tema="orquidea"]  { background: linear-gradient(135deg, #4A2159 0 45%, #E8A5C0 45% 75%, #FF5FB0 75%); }
+html { transition: none; }
+body, .cabecera, .tarjeta-media, .boton, .franja, .bloque, .equipo, .pie { transition-property: background, color, box-shadow, border-color, transform, filter; }
+
+/* =========================================================
+   PÁGINA DE PRODUCTO con los temas
+   ========================================================= */
+.pdp {
+  background:
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--m-brillo) 24%, transparent), transparent 42%),
+    var(--m-fondo);
+}
+.pdp-nombre { font-family: var(--titulo); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .02em; }
+.pdp-precio { color: var(--m-detalle); font-size: 15px; font-weight: 700; text-shadow: 0 0 12px var(--brillo-suave); }
+.pdp-detalle { border-color: var(--linea) !important; }
+.relacionados h2, .en-modelo-cabecera h2, .modelos-cabecera h2 { font-family: var(--titulo); font-weight: 400; font-size: 30px; letter-spacing: .02em; }
+.pdp-prenda-media {
+  border-radius: var(--radio); border: 1px solid var(--linea);
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--m-brillo) 22%, transparent), transparent 68%), var(--m-panel);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--m-brillo) 14%, transparent);
+}
+.en-modelo-fotos img {
+  border-radius: var(--radio); border: 1px solid var(--linea);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--m-brillo) 20%, transparent), transparent 66%), var(--m-panel);
+}
+.pdp-prenda-girar { color: var(--m-detalle); }
+.pdp-prenda-media { transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease; }
+.pdp-prenda-media:hover { border-color: color-mix(in srgb, var(--m-brillo) 60%, transparent); box-shadow: 0 0 36px var(--brillo-suave); transform: translateY(-2px); }
+.pdp-prenda-ampliar { border-radius: 999px; background: var(--degradado); color: var(--m-fondo); font-weight: 700; }
+
+/* Modal de la prenda */
+.modal-prenda { color: var(--m-texto); }
+.modal-prenda::backdrop { background: color-mix(in srgb, var(--m-fondo) 78%, transparent); }
+.modal-caja {
+  border-radius: 26px; border: 1px solid color-mix(in srgb, var(--m-brillo) 35%, transparent);
+  background:
+    radial-gradient(circle at 25% 40%, color-mix(in srgb, var(--m-brillo) 26%, transparent), transparent 48%),
+    radial-gradient(circle at 95% 0%, color-mix(in srgb, var(--m-brillo-2) 18%, transparent), transparent 45%),
+    var(--m-panel);
+  box-shadow: 0 0 70px color-mix(in srgb, var(--m-brillo) 28%, transparent), 0 30px 80px rgba(0,0,0,.5);
+}
+.modal-nombre { font-family: var(--titulo); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: .02em; }
+.modal-precio { color: var(--m-detalle); font-size: 16px; font-weight: 700; text-shadow: 0 0 12px var(--brillo-suave); }
+.modal-datos { border-top-color: var(--linea); }
+.modal-datos dt { color: var(--m-detalle); }
+.modal-chico { color: var(--m-texto); }
+.modal-chico::backdrop { background: color-mix(in srgb, var(--m-fondo) 78%, transparent); }
+.modal-chico-caja {
+  border-radius: 22px; border: 1px solid color-mix(in srgb, var(--m-brillo) 35%, transparent);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--m-brillo) 24%, transparent), transparent 62%), var(--m-panel);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--m-brillo) 26%, transparent), 0 24px 60px rgba(0,0,0,.5);
+}
+.en-modelo-boton img { transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease, opacity .4s ease; }
+.en-modelo-boton:hover img { border-color: color-mix(in srgb, var(--m-brillo) 60%, transparent); box-shadow: 0 0 30px var(--brillo-suave); transform: translateY(-3px); }
+.modal-cerrar {
+  border-radius: 50%; color: var(--m-texto);
+  background: color-mix(in srgb, var(--m-fondo) 55%, transparent); border: 1px solid var(--linea);
+}
+.modal-cerrar:hover { box-shadow: 0 0 18px var(--brillo-suave); }
+.galeria-punto[aria-current="true"]::after { background: var(--m-brillo); }
+
+@media (max-width: 720px) {
+  .selector-tema { right: 10px; bottom: 10px; padding: 6px 8px 6px 12px; gap: 6px; }
+  .tema-opcion { width: 24px; height: 24px; }
+}

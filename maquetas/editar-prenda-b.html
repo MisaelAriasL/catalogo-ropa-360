@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="dorado">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- MAQUETA B (solo de muestra): el formulario tiene la misma forma que la página de la prenda del catálogo. -->
+  <title>Maqueta B · Editar prenda — ASFALTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="maquetas-panel.css">
+  <style>
+    .aviso-edicion { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 32px; font-size: 13px; color: var(--suave);
+      border-bottom: 1px solid var(--linea); background: color-mix(in srgb, var(--acento) 8%, transparent); }
+    .aviso-edicion strong { color: var(--texto); }
+    .aviso-edicion a { color: var(--acento); font-weight: 700; }
+    .aviso-edicion a:hover { text-decoration: underline; }
+
+    /* Tres columnas, como la página de la prenda */
+    .pdp { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.25fr) minmax(260px, 1fr); gap: 36px;
+      max-width: 1320px; margin: 0 auto; padding: 32px 32px 48px; align-items: start;
+      background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--brillo) 18%, transparent), transparent 45%); }
+
+    /* Izquierda: datos escritos "como se ven" */
+    .info { display: grid; gap: 18px; }
+    .migas { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+    .grande { width: 100%; border: 0; border-bottom: 2px dashed var(--linea); background: transparent; padding: 4px 0;
+      font-family: var(--titulo); font-size: 40px; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; resize: none; overflow: hidden; }
+    .grande:focus { outline: none; border-bottom-color: var(--acento); }
+    .precio-linea { display: flex; align-items: baseline; gap: 6px; font-size: 18px; font-weight: 800; color: var(--detalle); }
+    .precio-linea input { width: 130px; border: 0; border-bottom: 2px dashed var(--linea); background: transparent; font-size: 22px; font-weight: 800; color: var(--detalle); padding: 2px 0; }
+    .precio-linea input:focus { outline: none; border-bottom-color: var(--acento); }
+    .lapiz { font-size: 12px; color: var(--suave); }
+    .desplegable { border-top: 1px solid var(--linea); padding-top: 12px; }
+    .desplegable summary { cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; list-style: none; display: flex; justify-content: space-between; }
+    .desplegable summary::after { content: '+'; }
+    .desplegable[open] summary::after { content: '−'; }
+    .desplegable textarea { margin-top: 10px; }
+
+    /* Centro: el modelo */
+    .centro { text-align: center; }
+    .escenario { position: relative; height: min(68vh, 640px); display: grid; place-items: center; isolation: isolate; }
+    .escenario img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+    .escenario .anillo { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--acento) 45%, transparent);
+      box-shadow: 0 0 80px color-mix(in srgb, var(--brillo) 25%, transparent); z-index: -1; }
+    .modelos { display: inline-flex; gap: 8px; margin-top: 14px; }
+    .modelos button { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--linea); background: var(--fondo); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .modelos button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+    .video { margin: 18px auto 0; max-width: 420px; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--linea); font-size: 13px; color: var(--suave); }
+    .video strong { color: var(--texto); }
+
+    /* Derecha: la prenda sola + estado + botones */
+    .derecha { display: grid; gap: 16px; }
+    .pestanas { display: flex; gap: 6px; }
+    .pestanas button { flex: 1; padding: 8px; border-radius: 999px; border: 1px solid var(--linea); background: none; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .pestanas button[aria-selected="true"] { border-color: var(--acento); color: var(--acento); }
+    .derecha .zona-foto { aspect-ratio: 4 / 5; }
+    .acciones { display: grid; gap: 10px; }
+
+    @media (max-width: 1000px) {
+      .aviso-edicion { padding: 12px 16px; }
+      .pdp { grid-template-columns: 1fr; padding: 20px 16px 32px; gap: 28px; }
+      .centro { order: -1; }
+      .escenario { height: 52vh; }
+      .grande { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Panel">
+    <span class="marca">ASFALTO</span> <span class="chip">Panel</span>
+    <div class="nav-links"><a href="#">Inicio</a><a class="activo" href="#">Prendas</a><a href="#">Usuarios</a><a href="#">Ver catálogo</a></div>
+    <div class="colores" role="group" aria-label="Color del sistema">COLOR
+      <button data-tema="dorado" title="Dorado" style="background:linear-gradient(135deg,#0D0D12 50%,#C9A45C 50%)"></button>
+      <button data-tema="esmeralda" title="Esmeralda" style="background:linear-gradient(135deg,#0A2A24 50%,#8EB69B 50%)"></button>
+      <button data-tema="atardecer" title="Atardecer" style="background:linear-gradient(135deg,#0A1A33 50%,#D98E5F 50%)"></button>
+      <button data-tema="orquidea" title="Orquídea" style="background:linear-gradient(135deg,#2A1033 50%,#E8A5C0 50%)"></button>
+    </div>
+    <span class="quien">ASFALTO · tienda</span>
+  </nav>
+
+  <p class="aviso-edicion"><strong>✎ Editando</strong> Toca cualquier texto con línea punteada para cambiarlo. Así la verán tus clientes.
+    <a href="#" data-maqueta="Abrirá la página de la prenda tal como la ven los clientes.">Ver página real</a></p>
+
+  <form class="pdp" onsubmit="return false">
+    <!-- Izquierda: datos -->
+    <div class="info">
+      <p class="migas">Catálogo /
+        <select class="campo" style="display:inline-block; width:auto; padding:4px 10px; font-size:12px; text-transform:uppercase" aria-label="Categoría">
+          <option>Deportivos</option><option>Juegos de fútbol</option><option>Accesorios</option>
+        </select>
+      </p>
+      <textarea class="grande" rows="2" aria-label="Nombre de la prenda" data-refleja="nombre">Rompevientos Rojo y Blanco</textarea>
+      <label class="precio-linea">Bs <input value="300" inputmode="decimal" aria-label="Precio"> <span class="lapiz">✎</span></label>
+      <div>
+        <label class="etiqueta" for="desc">Descripción</label>
+        <textarea id="desc" class="campo">Conjunto rompevientos con capucha y pantalón azul.</textarea>
+      </div>
+      <div>
+        <span class="etiqueta">Para</span>
+        <div class="opciones">
+          <label><input type="radio" name="para" checked><span>Hombre y mujer</span></label>
+          <label><input type="radio" name="para"><span>Hombre</span></label>
+          <label><input type="radio" name="para"><span>Mujer</span></label>
+        </div>
+      </div>
+      <details class="desplegable" open>
+        <summary>Composición</summary>
+        <textarea class="campo">Poliéster tipo micro o franela deportiva, cierre y puños elásticos.</textarea>
+      </details>
+      <details class="desplegable">
+        <summary>Cuidados</summary>
+        <textarea class="campo">Cerrar los cierres antes de lavar. Agua fría, sin secadora.</textarea>
+      </details>
+    </div>
+
+    <!-- Centro: el modelo con la prenda -->
+    <div class="centro">
+      <div class="escenario">
+        <span class="anillo" aria-hidden="true"></span>
+        <img id="modelo" src="../storage/app/public/productos/rompevientos-rojo-blanco/modelos/hombre-03-frente.webp" alt="Hombre 03 con la prenda">
+      </div>
+      <div class="modelos" role="group" aria-label="Ver en">
+        <button type="button" aria-pressed="true" data-src="../storage/app/public/productos/rompevientos-rojo-blanco/modelos/hombre-03-frente.webp">Hombre</button>
+        <button type="button" aria-pressed="false" data-src="../storage/app/public/productos/rompevientos-rojo-blanco/modelos/mujer-05-frente.webp">Mujer</button>
+      </div>
+      <div class="video">
+        <strong>Giro 360°:</strong> Hombre 03 y Mujer 05 publicados.<br>
+        <a href="#" class="boton" style="margin-top:10px" data-maqueta="Etapa 4: subir el video de Flow y elegir el modelo.">+ Agregar video de Flow</a>
+      </div>
+    </div>
+
+    <!-- Derecha: la prenda sola, estado y botones -->
+    <div class="derecha">
+      <div class="pestanas" role="tablist" aria-label="Lado de la foto">
+        <button type="button" role="tab" aria-selected="true" data-lado="frente">Frente</button>
+        <button type="button" role="tab" aria-selected="false" data-lado="espalda">Espalda</button>
+      </div>
+      <label class="zona-foto" data-foto="frente" id="foto-frente">
+        <img src="../storage/app/public/productos/rompevientos-rojo-blanco/front.webp" alt="Foto de frente">
+        <span class="estado chip" hidden></span>
+        <input type="file" accept="image/*" aria-label="Cambiar foto de frente">
+      </label>
+      <label class="zona-foto" data-foto="espalda" id="foto-espalda" hidden>
+        <span class="vacia"><b>+</b>Agregar foto de espalda<br><small>(opcional)</small></span>
+        <span class="estado chip" hidden></span>
+        <input type="file" accept="image/*" aria-label="Agregar foto de espalda">
+      </label>
+      <p class="ayuda" style="margin:-6px 0 0">Toca la foto o suelta una nueva: el fondo se quita solo.</p>
+
+      <div class="caja" style="padding:8px 18px">
+        <label class="interruptor"><span>Visible en el catálogo</span><input type="checkbox" checked><span class="riel"></span></label>
+        <label class="interruptor"><span>Etiqueta "Nuevo"</span><input type="checkbox" checked><span class="riel"></span></label>
+        <label class="interruptor"><span>Quitar fondo de la foto</span><input type="checkbox" checked><span class="riel"></span></label>
+      </div>
+
+      <div class="acciones">
+        <button class="boton boton-p" data-maqueta="Guardará y te llevará al catálogo para ver cómo quedó.">Guardar cambios</button>
+        <a class="boton" href="#" data-maqueta="Cancelar te lleva directo al catálogo (sin guardar).">Cancelar</a>
+        <button class="boton boton-peligro" data-maqueta="Pedirá confirmación y borrará la prenda con sus fotos.">Borrar prenda</button>
+      </div>
+    </div>
+  </form>
+
+  <p class="nota">Maqueta B · igual a la página de la prenda</p>
+  <script src="maquetas-panel.js"></script>
+  <script>
+    // Botones Hombre / Mujer: cambian el modelo del centro.
+    document.querySelectorAll('.modelos button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.modelos button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        document.getElementById('modelo').src = b.dataset.src;
+      });
+    });
+    // Pestañas Frente / Espalda de la foto de la prenda.
+    document.querySelectorAll('.pestanas button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.pestanas button').forEach(function (o) { o.setAttribute('aria-selected', String(o === b)); });
+        document.getElementById('foto-frente').hidden = b.dataset.lado !== 'frente';
+        document.getElementById('foto-espalda').hidden = b.dataset.lado !== 'espalda';
+      });
+    });
+  </script>
+</body>
+</html>

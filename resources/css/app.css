@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * PANEL con los colores del tema que eligió la tienda (los mismos de public/css/temas.css).
+ * El tema está en <html data-tema="dorado|esmeralda|atardecer|orquidea">.
+ * Clases que se pueden usar: bg-fondo, bg-panel, text-texto, text-suave, text-acento, bg-acento,
+ * text-sobre-acento, text-detalle, border-linea, text-brillo… (y con opacidad: bg-acento/15).
+ */
+@theme inline {
+  --color-fondo: var(--p-fondo);
+  --color-panel: var(--p-panel);
+  --color-texto: var(--p-texto);
+  --color-suave: var(--p-suave);
+  --color-acento: var(--p-acento);
+  --color-sobre-acento: var(--p-fondo);
+  --color-detalle: var(--p-detalle);
+  --color-brillo: var(--p-brillo);
+  --color-linea: color-mix(in srgb, var(--p-detalle) 16%, transparent);
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-titulo: Anton, 'Arial Narrow', Impact, sans-serif;
+}
+
+:root,
+[data-tema="dorado"] {
+  --p-fondo: #0D0D12; --p-panel: #1C1C28; --p-acento: #C9A45C; --p-detalle: #E9DDBF;
+  --p-texto: #F7F3EA; --p-suave: #9A9486; --p-brillo: #FFC24D;
+}
+[data-tema="esmeralda"] {
+  --p-fondo: #0A2A24; --p-panel: #14463B; --p-acento: #8EB69B; --p-detalle: #DAF1DE;
+  --p-texto: #F2FAF4; --p-suave: #8FB3A2; --p-brillo: #2EE59D;
+}
+[data-tema="atardecer"] {
+  --p-fondo: #0A1A33; --p-panel: #14305C; --p-acento: #D98E5F; --p-detalle: #F0C8A8;
+  --p-texto: #F3EDE4; --p-suave: #9AA8C2; --p-brillo: #FF8A4C;
+}
+[data-tema="orquidea"] {
+  --p-fondo: #2A1033; --p-panel: #4A2159; --p-acento: #E8A5C0; --p-detalle: #F7D3E2;
+  --p-texto: #FBEFF4; --p-suave: #C9A3C8; --p-brillo: #FF5FB0;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-linea);
+  }
+  html { color-scheme: dark; }
+  [x-cloak] { display: none !important; }
+  body { background: var(--p-fondo); color: var(--p-texto); }
+}
+
+@layer components {
+  /* Caja del panel */
+  .caja { @apply rounded-2xl border border-linea bg-panel/60 p-6 shadow-sm; }
+  /* Campos de formulario */
+  .campo { @apply block w-full rounded-lg border border-linea bg-fondo/70 px-3 py-2 text-sm text-texto placeholder:text-suave/70 focus:border-acento focus:ring-2 focus:ring-acento/30 focus:outline-none; }
+  .etiqueta { @apply block text-xs font-semibold uppercase tracking-wider text-suave; }
+  /* Botones */
+  .boton-p { @apply inline-flex items-center justify-center gap-2 rounded-full bg-acento px-5 py-2 text-xs font-bold uppercase tracking-wider text-sobre-acento transition hover:bg-brillo focus:outline-none focus:ring-2 focus:ring-acento/40 disabled:opacity-50; }
+  .boton-s { @apply inline-flex items-center justify-center gap-2 rounded-full border border-linea px-5 py-2 text-xs font-bold uppercase tracking-wider text-texto transition hover:border-acento hover:text-acento focus:outline-none focus:ring-2 focus:ring-acento/40; }
+  .boton-peligro { @apply inline-flex items-center justify-center gap-2 rounded-full bg-red-500/90 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-400/50; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+  /* ---------- Formulario de prenda (maqueta B: igual a la página de la prenda) ---------- */
+  /* Textos que se editan "como se ven": nombre grande y precio, con línea punteada debajo */
+  .editable-nombre, .editable-precio { @apply border-0 border-b-2 border-dashed border-linea bg-transparent px-0 focus:border-acento focus:ring-0 focus:outline-none; }
+  .editable-nombre { @apply w-full resize-none overflow-hidden font-titulo text-4xl uppercase leading-tight tracking-wide text-texto sm:text-5xl; }
+  .editable-precio { @apply w-36 py-0.5 text-2xl font-extrabold text-detalle; }
+
+  /* Botones de opción (Para: hombre / mujer / ambos) */
+  .opcion span { @apply inline-block cursor-pointer rounded-full border border-linea px-4 py-2 text-sm font-semibold text-suave transition; }
+  .opcion input:checked + span { @apply border-acento bg-acento text-sobre-acento; }
+  .opcion input:focus-visible + span { @apply ring-2 ring-acento/40; }
+
+  /* Recuadro para soltar o elegir la foto */
+  .zona-foto { @apply relative grid aspect-[4/5] cursor-pointer place-items-center overflow-hidden rounded-2xl border-2 border-dashed border-linea transition hover:border-acento;
+    background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--p-brillo) 16%, transparent), transparent 60%), var(--p-fondo); }
+  .zona-foto.encima { @apply border-acento; }
+
+  /* Interruptores (visible, nuevo, quitar fondo) */
+  .interruptor { @apply flex cursor-pointer items-center justify-between gap-4 py-3 text-sm; }
+  .interruptor + .interruptor { @apply border-t border-linea; }
+  .interruptor .riel { @apply relative h-6 w-11 shrink-0 rounded-full border border-linea bg-fondo transition; }
+  .interruptor .riel::after { content: ''; @apply absolute left-[3px] top-[3px] h-4 w-4 rounded-full bg-suave transition-all; }
+  .interruptor input:checked + .riel { @apply bg-acento; }
+  .interruptor input:checked + .riel::after { @apply left-[23px] bg-fondo; }
+  .interruptor input:focus-visible + .riel { @apply ring-2 ring-acento/40; }
+
+  /* Visor 360° (public/js/viewer360.js) para la vista previa del giro */
+  .visor-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; }
+  .visor-canvas.arrastrando { cursor: grabbing; }
+
+  /* Desplegables (composición, cuidados) */
+  .desplegable { @apply border-t border-linea pt-3; }
+  .desplegable summary { @apply flex cursor-pointer list-none justify-between text-xs font-extrabold uppercase tracking-wider; }
+  .desplegable summary::-webkit-details-marker { display: none; }
+  .desplegable summary::after { content: '+'; }
+  .desplegable[open] summary::after { content: '−'; }
+}

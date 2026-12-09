@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- MAQUETA (solo de muestra): el catálogo visto por la tienda con la sesión iniciada. -->
+  <base href="../../prompt-de-paginas-creados/catalogo-ropa/">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASFALTO — vista de la tienda (sesión iniciada)</title>
+  <meta name="description" content="ASFALTO: deportivos y juegos de fútbol y futsal. Catálogo con modelos que giran 360° y pedidos por WhatsApp.">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ASFALTO">
+  <meta property="og:title" content="ASFALTO — Ropa deportiva">
+  <meta property="og:description" content="Deportivos y juegos de fútbol y futsal, con modelos que giran 360°.">
+  <meta property="og:image" content="assets/hero-modelo.webp">
+  <meta property="og:locale" content="es_BO">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <!-- Datos y color elegido: se cargan antes de mostrar la página para que no parpadee -->
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      var temas = ['dorado', 'esmeralda', 'atardecer', 'orquidea'], t = null;
+      try { t = localStorage.getItem('catalogo-ropa:tema'); } catch (e) {}
+      if (temas.indexOf(t) < 0) t = (window.TIENDA && window.TIENDA.tema) || 'dorado';
+      document.documentElement.setAttribute('data-tema', t);
+    })();
+  </script>
+
+  <style>
+    /* Barra de la tienda: solo aparece con la sesión iniciada */
+    .barra-tienda {
+      position: fixed; inset: 0 0 auto 0; z-index: 52; height: 40px;
+      display: flex; align-items: center; gap: 18px; padding: 0 var(--margen);
+      background: var(--degradado); color: var(--m-fondo); box-shadow: 0 0 24px var(--brillo-suave);
+    }
+    .barra-tienda .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--m-fondo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m-fondo) 25%, transparent); }
+    .barra-tienda .quien { font-weight: 700; margin-right: auto; }
+    .barra-tienda a { color: var(--m-fondo); font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .barra-tienda a:hover { background: color-mix(in srgb, var(--m-fondo) 14%, transparent); }
+    .barra-tienda .nueva { background: var(--m-fondo); color: var(--m-detalle); }
+    .barra-tienda .nueva:hover { background: var(--m-fondo); filter: brightness(1.2); }
+    .cabecera { top: 40px; }
+    .buscador { top: calc(var(--alto-cabecera) + 40px); }
+    .hero.hero-m { padding-top: calc(var(--alto-cabecera) + 72px); }
+    /* Botón Editar en cada tarjeta */
+    .editar {
+      position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
+      padding: 7px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+      background: var(--m-fondo); color: var(--m-detalle); border: 1px solid color-mix(in srgb, var(--m-brillo) 60%, transparent);
+      box-shadow: 0 0 18px var(--brillo-suave);
+    }
+    .editar:hover { background: var(--degradado); color: var(--m-fondo); }
+    @media (max-width: 720px) {
+      .barra-tienda { gap: 6px; padding: 0 10px; }
+      .barra-tienda .quien { font-size: 10px; }
+      .barra-tienda a { padding: 6px 8px; font-size: 10px; }
+      .barra-tienda .ocultar-movil { display: none; }
+      .nav-links { top: calc(var(--alto-cabecera) + 40px); }
+    }
+  </style>
+</head>
+<body class="pagina-inicio">
+  <!-- Barra de la tienda (en el sistema real solo se genera si hay sesión iniciada) -->
+  <div class="barra-tienda ui" role="region" aria-label="Opciones de la tienda">
+    <span class="punto" aria-hidden="true"></span>
+    <span class="quien">Estás como ASFALTO<span class="ocultar-movil"> · Tienda</span></span>
+    <a class="nueva" href="#" data-maqueta="Abrirá el formulario para agregar una prenda nueva.">+ Nueva prenda</a>
+    <a href="#" data-maqueta="Abrirá el panel: prendas, videos de Flow, ajustes de la tienda.">Panel</a>
+    <a href="../../catalogo-ropa-panel/maquetas/panel-ingreso.html">Cerrar sesión</a>
+  </div>
+  <a class="saltar ui" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- Símbolo de la marca (se reutiliza con <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="simbolo" viewBox="-12 -12 24 24">
+      <rect x="-2" y="-12" width="4" height="24"/>
+      <rect x="-2" y="-12" width="4" height="24" transform="rotate(45)"/>
+      <rect x="-2" y="-12" width="4" height="24" transform="rotate(90)"/>
+      <rect x="-2" y="-12" width="4" height="24" transform="rotate(135)"/>
+    </symbol>
+  </svg>
+
+  <header class="cabecera" id="cabecera">
+    <nav class="cabecera-izq ui" aria-label="Secciones">
+      <button class="boton-texto solo-movil" id="btn-menu" aria-expanded="false" aria-controls="menu-movil">Menú</button>
+      <div class="nav-links" id="menu-movil">
+        <a href="index.html?genero=hombre#catalogo" data-nav="hombre">Hombre</a><span class="sep" aria-hidden="true">·</span>
+        <a href="index.html?genero=mujer#catalogo" data-nav="mujer">Mujer</a><span class="sep" aria-hidden="true">·</span>
+        <a href="index.html?nuevo=1#catalogo" data-nav="nuevo">Nuevo</a>
+      </div>
+    </nav>
+    <a class="logo" href="index.html" aria-label="ASFALTO, ir al inicio">
+      <span class="logo-texto" data-marca>ASFALTO</span>
+      <svg class="logo-simbolo" aria-hidden="true"><use href="#simbolo"/></svg>
+    </a>
+    <div class="cabecera-der ui">
+      <button class="boton-texto" data-accion="buscar" aria-expanded="false" aria-controls="buscador">Buscar</button><span class="sep" aria-hidden="true">·</span><button class="boton-texto" data-accion="carrito" aria-controls="carrito">Carrito (<span data-contador>0</span>)</button>
+    </div>
+  </header>
+
+  <!-- Buscador -->
+  <div class="buscador" id="buscador" hidden>
+    <label class="ui" for="campo-buscar">Buscar en el catálogo</label>
+    <input id="campo-buscar" type="search" placeholder="POLERA, HOODIE, CARGO…" autocomplete="off">
+    <ul class="buscador-resultados" id="resultados-buscar" aria-live="polite"></ul>
+  </div>
+
+  <main id="contenido">
+    <!-- Portada: modelo girando (maqueta) -->
+    <section class="hero hero-m" aria-label="Portada">
+      <div class="hero-texto">
+        <p class="hero-antetitulo ui">Fútbol · Futsal · Envíos a toda Bolivia</p>
+        <h1 class="hero-titulo">Viste a<br>tu <em>equipo</em></h1>
+        <p class="hero-bajada">Deportivos y juegos sublimados con nombre, número y escudo. Míralos girar 360° en nuestros modelos antes de pedir.</p>
+        <div class="hero-botones">
+          <a class="boton boton-acento ui" href="#catalogo">Ver catálogo</a>
+          <a class="boton boton-borde ui" data-wa="Hola, quiero información sobre sus deportivos y juegos de fútbol." href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-giro" id="hero-giro">
+        <a class="hero-giro-etiqueta ui" id="hero-giro-enlace" href="#">360° · Ver prenda</a>
+      </div>
+    </section>
+
+    <!-- Franja en movimiento -->
+    <div class="franja" aria-hidden="true">
+      <div class="franja-pista">
+        <span>Envíos a toda Bolivia ✦ Personaliza tu juego ✦ Nombre y número ✦ Fútbol y futsal ✦ Pide por WhatsApp ✦&nbsp;</span>
+        <span>Envíos a toda Bolivia ✦ Personaliza tu juego ✦ Nombre y número ✦ Fútbol y futsal ✦ Pide por WhatsApp ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- Bloques de categorías -->
+    <section class="bloques" aria-label="Categorías">
+      <a class="bloque" href="?cat=deportivos#catalogo">
+        <span class="bloque-titulo">Deportivos</span>
+        <span class="bloque-ver ui">Ver todos →</span>
+        <img src="assets/productos/rompevientos-rojo-blanco/modelos/hombre-03-frente.webp" alt="Modelo con deportivo rojo y blanco" loading="lazy">
+      </a>
+      <a class="bloque" href="?cat=futbol#catalogo">
+        <span class="bloque-titulo">Juegos de fútbol</span>
+        <span class="bloque-ver ui">Ver todos →</span>
+        <img src="assets/productos/conjunto-rayo-rojo/front.webp" alt="Juego de fútbol rojo y blanco" loading="lazy">
+      </a>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="catalogo-cabecera">
+        <h2 class="ui" id="titulo-catalogo">Todo el catálogo</h2>
+        <div class="filtros ui" role="group" aria-label="Filtrar por categoría">
+          <button class="filtro activo" data-filtro="todo" aria-pressed="true">Todo</button>
+          <button class="filtro" data-filtro="deportivos" aria-pressed="false">Deportivos</button>
+          <button class="filtro" data-filtro="futbol" aria-pressed="false">Juegos de fútbol</button>
+          <button class="filtro" data-filtro="accesorios" aria-pressed="false">Accesorios</button>
+        </div>
+        <p class="ui gris" id="conteo" aria-live="polite"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="ui gris vacio" id="vacio" hidden>No hay productos en esta sección.</p>
+    </section>
+
+    <!-- Aviso: arma el juego de tu equipo (maqueta) -->
+    <section class="equipo" aria-labelledby="titulo-equipo">
+      <div>
+        <h2 id="titulo-equipo">Arma el juego de <em>tu equipo</em></h2>
+        <ul class="ui">
+          <li>Polera y short sublimados con tus colores</li>
+          <li>Nombre y número de cada jugador</li>
+          <li>Escudo y auspiciadores</li>
+          <li>Para fútbol y futsal</li>
+        </ul>
+      </div>
+      <div class="equipo-lado">
+        <p>Cuéntanos tus colores y cuántos jugadores son, y te enviamos el diseño y el precio.</p>
+        <a class="boton boton-acento ui" data-wa="Hola, quiero cotizar juegos de fútbol para mi equipo." href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- Modelos fijos del sistema (js/modelos.js) -->
+    <section class="modelos" id="modelos" aria-labelledby="titulo-modelos">
+      <div class="modelos-cabecera">
+        <h2 class="ui" id="titulo-modelos">Nuestros modelos</h2>
+        <p class="ui gris">Cada prenda se puede ver puesta en ellos · pasa el cursor para ver la espalda</p>
+      </div>
+      <div class="modelos-grid" id="modelos-grid"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-columnas">
+      <form class="pie-news" id="form-news" novalidate>
+        <h2 class="ui">Newsletter</h2>
+        <p class="pie-texto">Lanzamientos y drops antes que nadie.</p>
+        <div class="news-campo">
+          <label class="visualmente-oculto" for="news-email">Tu correo</label>
+          <input id="news-email" type="email" placeholder="TU CORREO" required>
+          <button class="ui" type="submit">Suscribirme</button>
+        </div>
+      </form>
+      <div>
+        <h2 class="ui">Redes</h2>
+        <ul class="pie-lista ui">
+          <li><a data-red="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a data-red="tiktok" href="#" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a data-red="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ui">Ayuda</h2>
+        <ul class="pie-lista ui">
+          <li><a href="#" data-accion="pronto">Envíos</a></li>
+          <li><a href="#" data-accion="pronto">Cambios y devoluciones</a></li>
+          <li><a href="#" data-accion="pronto">Guía de tallas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ui">Legal</h2>
+        <ul class="pie-lista ui">
+          <li><a href="#" data-accion="pronto">Términos y condiciones</a></li>
+          <li><a href="#" data-accion="pronto">Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pie-marca" aria-hidden="true"><span class="logo-texto" data-marca>ASFALTO</span></p>
+    <p class="ui gris pie-copy">© <span id="anio">2026</span> <span data-marca>ASFALTO</span>. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Carrito lateral -->
+  <div class="velo" id="velo" hidden></div>
+  <aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito" aria-hidden="true" inert>
+    <div class="carrito-cabecera">
+      <h2 class="ui" id="titulo-carrito">Carrito (<span data-contador>0</span>)</h2>
+      <button class="boton-texto ui" data-accion="cerrar-carrito">Cerrar</button>
+    </div>
+    <ul class="carrito-lista" id="carrito-lista"></ul>
+    <p class="ui gris carrito-vacio" id="carrito-vacio">Tu carrito está vacío.</p>
+    <div class="carrito-pie">
+      <p class="ui carrito-total"><span>Total</span><span id="carrito-total">Bs 0</span></p>
+      <a class="boton boton-negro ui" id="carrito-whatsapp" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <button class="boton boton-borde ui" data-accion="cerrar-carrito">Seguir comprando</button>
+    </div>
+  </aside>
+
+  <div class="aviso ui" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Librerías (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <!-- Proyecto -->
+  <script src="js/modelos.js"></script>
+  <script src="js/viewer360.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Maqueta: botones "Editar" en cada tarjeta y avisos de lo que hará cada botón.
+    (function () {
+      function avisar(texto) {
+        var a = document.getElementById('aviso');
+        a.textContent = texto + ' (se construye en el proyecto del panel)';
+        a.classList.add('visible');
+        clearTimeout(avisar.t); avisar.t = setTimeout(function () { a.classList.remove('visible'); }, 3200);
+      }
+      document.querySelectorAll('[data-maqueta]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); avisar(b.dataset.maqueta); });
+      });
+      document.querySelectorAll('#grid .tarjeta').forEach(function (t) {
+        var nombre = t.querySelector('.tarjeta-nombre').textContent;
+        var b = document.createElement('span');
+        b.className = 'editar ui'; b.setAttribute('role', 'button'); b.tabIndex = 0;
+        b.textContent = '✎ Editar';
+        var abrir = function (e) { e.preventDefault(); e.stopPropagation(); avisar('Abrirá el formulario para editar "' + nombre + '"'); };
+        b.addEventListener('click', abrir);
+        b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') abrir(e); });
+        t.querySelector('.tarjeta-media').appendChild(b);
+      });
+    })();
+  </script>
+</body>
+</html>

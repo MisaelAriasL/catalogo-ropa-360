@@ -1,0 +1,53 @@
+/*
+ * tienda.css — SOLO se carga cuando la tienda tiene la sesión iniciada.
+ * Barra de la tienda arriba (40 px) y botones "✎ Editar". Copiado de maquetas/catalogo-con-sesion.html.
+ */
+:root { --alto-barra: 40px; }
+
+.barra-tienda {
+  position: fixed; inset: 0 0 auto 0; z-index: 52; height: var(--alto-barra);
+  display: flex; align-items: center; gap: 18px; padding: 0 var(--margen);
+  background: var(--degradado); color: var(--m-fondo); box-shadow: 0 0 24px var(--brillo-suave);
+}
+.barra-tienda .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--m-fondo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m-fondo) 25%, transparent); }
+.barra-tienda .quien { font-weight: 700; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-tienda form { margin: 0; }
+.barra-tienda a,
+.barra-tienda button { color: var(--m-fondo); font: inherit; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.barra-tienda a:hover,
+.barra-tienda button:hover { background: color-mix(in srgb, var(--m-fondo) 14%, transparent); }
+.barra-tienda .nueva { background: var(--m-fondo); color: var(--m-detalle); }
+.barra-tienda .nueva:hover { background: var(--m-fondo); filter: brightness(1.2); }
+
+/* Todo lo fijo arriba baja el alto de la barra */
+.cabecera { top: var(--alto-barra); }
+.cabecera.oculta { transform: translateY(calc(-100% - var(--alto-barra))); }
+.buscador { top: calc(var(--alto-cabecera) + var(--alto-barra)); }
+.hero.hero-m { padding-top: calc(var(--alto-cabecera) + var(--alto-barra) + 32px); }
+.pdp { padding-top: calc(var(--alto-cabecera) + var(--alto-barra) + 24px); }
+
+/* Botón Editar en cada tarjeta */
+.editar {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
+  padding: 7px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+  background: var(--m-fondo); color: var(--m-detalle); border: 1px solid color-mix(in srgb, var(--m-brillo) 60%, transparent);
+  box-shadow: 0 0 18px var(--brillo-suave);
+}
+.editar:hover,
+.editar:focus-visible { background: var(--degradado); color: var(--m-fondo); }
+
+/* Botón Editar en la página de la prenda */
+.editar-prenda { position: static; transform: none; display: inline-flex; align-self: flex-start; margin-top: 8px; }
+
+@media (max-width: 960px) {
+  .pdp-visor { height: calc(100svh - var(--alto-cabecera) - var(--alto-barra) - 24px); }
+}
+@media (max-width: 720px) {
+  .barra-tienda { gap: 6px; padding: 0 10px; }
+  .barra-tienda .quien { font-size: 10px; }
+  .barra-tienda a,
+  .barra-tienda button { padding: 6px 8px; font-size: 10px; }
+  .barra-tienda .ocultar-movil,
+  .barra-tienda .punto { display: none; }
+  .nav-links { top: calc(var(--alto-cabecera) + var(--alto-barra)); }
+}

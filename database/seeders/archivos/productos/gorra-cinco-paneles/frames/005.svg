@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<rect x="188.1" y="190" width="34" height="95" rx="17" fill="#d9d4cc" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<rect x="192.1" y="270" width="26" height="170" rx="13" fill="#cdc6bf"/>
+<circle cx="205.1" cy="452" r="15" fill="#cdc6bf"/>
+<rect x="377.9" y="190" width="34" height="95" rx="17" fill="#d9d4cc" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<rect x="381.9" y="270" width="26" height="170" rx="13" fill="#cdc6bf"/>
+<circle cx="394.9" cy="452" r="15" fill="#cdc6bf"/>
+<path d="M216.6 455 L383.4 455 L389.4 830 L306 830 L300 560 L294 830 L210.6 830 Z" fill="#2a2a2a" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<line x1="300" y1="560" x2="300" y2="830" stroke="#0a0a0a" stroke-opacity=".18" stroke-width="2"/>
+<ellipse cx="247.5" cy="842" rx="39" ry="16" fill="#141414" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<ellipse cx="334.5" cy="842" rx="39" ry="16" fill="#141414" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<rect x="286" y="140" width="28" height="40" fill="#cdc6bf"/>
+<path d="M220.1 176 Q202.1 178 202.1 200 L209.4 485 L390.6 485 L397.9 200 Q397.9 178 379.9 176 Z" fill="#d9d4cc" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<ellipse cx="300" cy="102" rx="39" ry="48" fill="#262626"/>
+<ellipse cx="289.7" cy="112" rx="30.2" ry="40" fill="#cdc6bf"/>
+<path d="M258 92 Q258 46 300 46 Q342 46 342 92 Z" fill="#161616" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<ellipse cx="273" cy="90" rx="41.9" ry="8" fill="#1f1f1f" stroke="#0a0a0a" stroke-opacity=".14" stroke-width="1.5"/>
+<g transform="translate(278.1 68) scale(0.8 1)"><rect x="-1.1" y="-7" width="2.2" height="14" fill="#f1f1f1" transform="rotate(0)"/><rect x="-1.1" y="-7" width="2.2" height="14" fill="#f1f1f1" transform="rotate(45)"/><rect x="-1.1" y="-7" width="2.2" height="14" fill="#f1f1f1" transform="rotate(90)"/><rect x="-1.1" y="-7" width="2.2" height="14" fill="#f1f1f1" transform="rotate(135)"/></g>
+</svg>

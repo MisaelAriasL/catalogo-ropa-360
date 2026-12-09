@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60" role="img" aria-label="ASFALTO">
+  <g fill="#0A0A0A">
+    <text x="0" y="46" font-family="Inter, 'Arial Black', Arial, sans-serif" font-weight="900" font-style="italic" font-size="50" letter-spacing="-2.5" transform="scale(.86 1)">ASFALTO</text>
+    <g transform="translate(276 22)">
+      <rect x="-2" y="-12" width="4" height="24"/>
+      <rect x="-2" y="-12" width="4" height="24" transform="rotate(45)"/>
+      <rect x="-2" y="-12" width="4" height="24" transform="rotate(90)"/>
+      <rect x="-2" y="-12" width="4" height="24" transform="rotate(135)"/>
+    </g>
+  </g>
+</svg>
